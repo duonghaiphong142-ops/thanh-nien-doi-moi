@@ -202,3 +202,5 @@ main.wrap{padding-block:23px 48px}.quick .wrap{flex-wrap:nowrap;justify-content:
 .mast{background:#176aa9 url("/assets/tu-hao-viet-nam.webp") center 8% / cover no-repeat}.mast>.wrap{min-height:clamp(170px,13.8vw,240px);position:relative}.mast-banner{display:none}.mast>.quick{background:var(--bg)}
 .mast>.wrap>.logo.image-logo{background:#fcfcfc;padding:8px 12px;border-radius:8px;box-shadow:0 2px 12px #062d5633}.mast>.wrap>.tools{margin-left:auto}.mast>.wrap .search{background:#fff;color:#17232e;box-shadow:0 2px 12px #062d5622}.mast>.wrap .search input{color:#17232e}.mast>.wrap .theme-switch{background:#fff;color:#17232e}
 @media(max-width:760px){.mast{background-position:center 10%}.mast>.wrap{min-height:150px;justify-content:center;gap:10px;padding-block:14px}.mast>.wrap>.logo.image-logo{padding:6px 9px}.mast>.wrap>.tools{margin-left:0;justify-content:center;flex-wrap:nowrap}}
+
+@media(min-width:761px){.mast{background-position:center 13%}}
