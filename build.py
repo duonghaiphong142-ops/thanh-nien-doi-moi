@@ -16,16 +16,18 @@ def photo(a):
     x=str(a.get('image','')); return x if re.fullmatch(r'/assets/uploads/[^\s<>"\\]+',x) and '..' not in x else ''
 def image(a):
     x=photo(a); return f'<a class="img" href="{url(a)}" aria-label="{e(a["title"])}">'+(f'<img src="{e(x)}" alt="{e(a.get("caption") or a["title"])}" loading="lazy">' if x else '')+'</a>'
-def heading(a,tag='h3'): return f'<{tag}><a href="{url(a)}">{e(a["title"])}</a></{tag}>'
+def sample_badge(a): return '<small style="display:block;font:600 11px/1.4 Arial,sans-serif;color:var(--mute);margin-top:4px">Bài mẫu</small>' if a['id'].startswith('demo-') else ''
+def heading(a,tag='h3'): return f'<{tag}><a href="{url(a)}">{e(a["title"])}</a>{sample_badge(a)}</{tag}>'
 def card(a): return f'<article>{image(a)}<div>{heading(a)}<p class="note">{e(a["category"])}</p></div></article>'
 def mini(a): return f'<article class="mini">{image(a)}{heading(a)}</article>'
-def listitems(xs): return ''.join(f'<li><a href="{url(a)}">{e(a["title"])}<span class="time">{dt(a["date"]).strftime("%H:%M · %d/%m/%Y")}</span></a></li>' for a in xs)
+def listitems(xs): return ''.join(f'<li><a href="{url(a)}">{e(a["title"])}{sample_badge(a)}<span class="time">{dt(a["date"]).strftime("%H:%M · %d/%m/%Y")}</span></a></li>' for a in xs)
 def links(active=''): return ''.join(f'<a href="{caturl(c)}"'+(' class="on"' if c==active else '')+f'>{e(c)}</a>' for c in C)
 def empty(t='Chưa có bài viết.'): return f'<div class="empty"><h2>{e(t)}</h2><p>Nội dung sẽ xuất hiện sau khi được biên tập và xuất bản.</p></div>'
 def layout(title,body,desc='',active='',ogimage='',article=None):
     site=os.environ.get('URL','').rstrip('/'); canonical=(site+url(article)) if article and site else ''
     meta=(f'<link rel="canonical" href="{e(canonical)}"><meta property="og:url" content="{e(canonical)}">' if canonical else '')
     if ogimage and site: meta+=f'<meta property="og:image" content="{e(site+ogimage)}">'
+    if article and article['id'].startswith('demo-'): meta+='<meta name="robots" content="noindex, nofollow"><style>.abody p:last-child{font-size:12px;color:var(--mute);line-height:1.6}</style>'
     return f'''<!doctype html><html lang="vi" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="{'article' if article else 'website'}">{meta}<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css"></head><body>
     <div class="top"><div class="wrap"><nav><span id="today"></span><span>Trang thông tin</span></nav><div class="soc">{NAME}</div></div></div>
     <header class="mast"><div class="wrap"><a class="logo image-logo" href="/" aria-label="Trang chủ"><img src="/assets/logo.webp" alt="Thanh Niên Đổi Mới Online"></a><div class="tools"><form class="search" id="sf" role="search"><input id="q" placeholder="Tìm kiếm" aria-label="Tìm kiếm" required><button aria-label="Tìm">⌕</button></form><button id="theme-switch" class="theme-switch" aria-label="Chuyển giao diện">☾</button></div></div><div class="quick"><div class="wrap"><a href="/">Tin mới</a><a href="{caturl('Kinh tế')}">Tin thị trường</a><a href="{caturl('Giới trẻ')}">Giới trẻ</a><a href="{caturl('Video')}">Multimedia</a></div></div></header>
