@@ -15,7 +15,7 @@ def caturl(c): return '/chuyen-muc/'+slug(c)+'/'
 def photo(a):
     x=str(a.get('image','')); return x if re.fullmatch(r'/assets/uploads/[^\s<>"\\]+',x) and '..' not in x else ''
 def image(a):
-    x=photo(a); return f'<a class="img" href="{url(a)}" aria-label="{e(a["title"])}">'+(f'<img src="{e(x)}" alt="{e(a.get("caption") or a["title"])}" loading="lazy">' if x else '')+'</a>'
+    x=photo(a); return f'<a class="img" href="{url(a)}" aria-label="{e(a["title"])}">'+(f'<img src="{e(x)}" alt="{e(a.get("caption") or a["title"])}" loading="lazy">' if x else f'<span style="display:flex;align-items:center;justify-content:center;height:100%;min-height:65px;width:100%;background:linear-gradient(135deg,#e6f3fb,#c2dfef);color:#236188;text-align:center;font:600 14px/1.5 Arial,sans-serif">{e(a["category"])}</span>')+'</a>'
 def sample_badge(a): return '<small style="display:block;font:600 11px/1.4 Arial,sans-serif;color:var(--mute);margin-top:4px">Bài mẫu</small>' if a['id'].startswith('demo-') else ''
 def heading(a,tag='h3'): return f'<{tag}><a href="{url(a)}">{e(a["title"])}</a>{sample_badge(a)}</{tag}>'
 def card(a): return f'<article>{image(a)}<div>{heading(a)}<p class="note">{e(a["category"])}</p></div></article>'
@@ -53,7 +53,7 @@ for f in sorted((R/'content/posts').glob('*.json')):
     dt(a['date']); posts.append(a)
 if len({a['id'] for a in posts})!=len(posts): raise ValueError('Duplicate article slugs')
 posts.sort(key=lambda a:dt(a['date']),reverse=True)
-featured=sorted(posts,key=lambda a:bool(a.get('featured')),reverse=True)
+featured=sorted(posts,key=lambda a:(not a['id'].startswith('demo-'),bool(a.get('featured'))),reverse=True)
 if featured:
     a=featured[0]; hero=f'<section class="hero"><article>{image(a)}<span class="eyebrow">{e(a["category"])} / Tin nổi bật</span>{heading(a,"h1")}<p class="sum">{e(a["description"])}</p></article><div class="stack1"><span class="eyebrow">Đáng chú ý</span>'+''.join(f'<article>{image(b)}{heading(b)}<p class="sum">{e(b["description"])}</p></article>' for b in featured[1:5])+'</div></section>'
 else: hero=empty('Chào mừng đến với Thanh Niên Đổi Mới')
