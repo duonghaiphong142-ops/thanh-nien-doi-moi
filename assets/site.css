@@ -204,3 +204,7 @@ main.wrap{padding-block:23px 48px}.quick .wrap{flex-wrap:nowrap;justify-content:
 @media(max-width:760px){.mast{background-position:center 10%}.mast>.wrap{min-height:150px;justify-content:center;gap:10px;padding-block:14px}.mast>.wrap>.logo.image-logo{padding:6px 9px}.mast>.wrap>.tools{margin-left:0;justify-content:center;flex-wrap:nowrap}}
 
 @media(min-width:761px){.mast{background-position:center 13%}}
+
+/* Congress artwork: full-width transparent banner; controls above lettering. */
+.mast{background:var(--bg);overflow:hidden}.mast>.wrap{position:relative;min-height:21.7vw;align-items:flex-start;padding-block:10px}.mast>.wrap>.mast-banner{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100vw;max-width:none;height:19.4vw;display:block;overflow:hidden;pointer-events:none;z-index:0}.mast>.wrap>.mast-banner img{position:absolute;top:-6vw;left:0;display:block;width:100%;height:auto;max-width:none;max-height:none;border-radius:0;object-fit:contain}.mast>.wrap>.logo.image-logo,.mast>.wrap>.tools{position:relative;z-index:1}.mast>.wrap>.logo.image-logo img{width:clamp(205px,20vw,300px)}.mast>.wrap>.logo.image-logo{box-shadow:none;padding:5px 8px}.mast>.wrap>.tools{margin-top:28px}
+@media(max-width:1000px){.mast>.wrap{min-height:0;align-items:center;padding-block:12px calc(19.4vw + 12px)}.mast>.wrap>.tools{margin-top:0}.mast>.wrap>.logo.image-logo img{width:clamp(185px,25vw,260px)}}
