@@ -212,3 +212,6 @@ main.wrap{padding-block:23px 48px}.quick .wrap{flex-wrap:nowrap;justify-content:
 /* Keep the masthead controls entirely above the congress artwork. */
 .mast>.wrap{min-height:0;align-items:center;padding-block:10px calc(19.4vw + 6px)}.mast>.wrap>.logo.image-logo img{width:clamp(170px,17vw,255px)}.mast>.wrap>.tools{margin-top:0}
 @media(max-width:760px){.mast>.wrap{padding-block:8px calc(19.4vw + 6px)}.mast>.wrap>.logo.image-logo img{width:clamp(155px,28vw,205px)}}
+
+/* Desktop: float the compact logo over the artwork rather than reserving a separate row. */
+@media(min-width:1001px){.mast>.wrap{min-height:21.7vw;align-items:flex-start;padding-block:10px}.mast>.wrap>.logo.image-logo{margin-top:max(0px,calc(9.5vw - clamp(58px,5.85vw,88px) - 20px));box-shadow:0 2px 10px #15395620;border-radius:7px}.mast>.wrap>.tools{margin-top:max(12px,calc(9.5vw - 55px))}}
